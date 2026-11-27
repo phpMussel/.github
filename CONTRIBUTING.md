@@ -25,7 +25,7 @@ Anyone interested in contributing to the project is encouraged to do so.
 
 From here onward in this document, the words "MUST", "MUST NOT", "SHOULD", "SHOULD NOT", and "MAY" are to be interpreted in accordance with *[RFC 2119](https://www.ietf.org/rfc/rfc2119.txt)*.
 
-phpMussel adopts and adheres to *[PSR-12: Extended Coding Style](https://www.php-fig.org/psr/psr-12/)* (which extends *[PSR-1: Basic Coding Standard](https://www.php-fig.org/psr/psr-1/)* and *[PSR-2: Coding Style Guide](https://www.php-fig.org/psr/psr-2/)*) [deprecated], and *[PSR-4: Autoloader](https://www.php-fig.org/psr/psr-4/)* (as closely as possible, and to the best of our abilities). Whenever possible, any and all future contributions to the codebase SHOULD adopt and adhere to these standards, too. If you're unfamiliar with these, I would recommend reading them carefully.
+phpMussel adopts and adheres to *[PSR-12: Extended Coding Style](https://www.php-fig.org/psr/psr-12/)* (which extends *[PSR-1: Basic Coding Standard](https://www.php-fig.org/psr/psr-1/)* and *[PSR-2: Coding Style Guide](https://www.php-fig.org/psr/psr-2/) [deprecated; superseded by PSR-12]*), and *[PSR-4: Autoloader](https://www.php-fig.org/psr/psr-4/)* (as closely as possible, and to the best of our abilities). Whenever possible, any and all future contributions to the codebase SHOULD adopt and adhere to these standards too. If you're unfamiliar with these, I would recommend reading them carefully.
 
 phpMussel adopts *[PHPDoc](https://docs.phpdoc.org/references/phpdoc/index.html)* to annotate and describe PHP code. If you're unfamiliar with this, I would recommend reading the linked documentation carefully.
 
@@ -41,14 +41,14 @@ All functions, methods, and closures within PHP files MUST be properly and accur
 
 All phpMussel configuration directives MUST be named in accordance with *[snake case](https://en.wikipedia.org/wiki/Snake_case)* (i.e., lowercase, and words separated by an underscore), and MUST NOT be named using any characters other than standard English letters (A through Z) and underscores (previous major versions are exempt from this, because they were tagged/released prior to the creation of this document).
 
-Pull requests are checked by the test suite (`composer test`) and by PHP-CS-Fixer, so if you can, please run both before submitting to catch potential problems. If you can't, the CI-enforced checks should catch most problems, but approval and merger may be delayed while we work through them.
+Pull requests are checked by the test suite (`composer test`) and by PHP-CS-Fixer, so if you can, please run both before submitting to catch potential problems. If you can't, the CI-enforced checks should catch most problems, but approval and merging may be delayed while we work through them. Contributors should take care to avoid newer syntax (CI workflows lint the codebase on every supported version).
 
 ### phpMussel version release guidelines.
 
 phpMussel adopts and adheres to *[SemVer](https://semver.org/) (Semantic Versioning)*. If you're unfamiliar with this, I would recommend reading the linked documentation carefully.
 
 Extending upon the rules provided by SemVer, the following are to be interpreted as backwards-incompatible changes:
-- Anything that increases the minimum PHP version requirement (for &lt;=v1, that's PHP5.4; for &gt;v1 and &lt;=v3, that's PHP7.2; when this line becomes stale or wherever this document may be lacking, the `composer.json` file attached to each major version's branch specifies its minimum PHP version requirement). Contributors should take care to avoid newer syntax (CI workflows lint the codebase with the oldest and newest supported versions).
+- Anything that increases the minimum PHP version requirement (up to and including v1: PHP 5.4; v2 to v3: PHP 7.2; when this line becomes stale or wherever this document may be lacking, the `composer.json` file attached to each major version's branch specifies its minimum PHP version requirement).
 - The permanent removal of any features or configuration directives.
 - Any backwards-incompatible changes to the syntax used by signatures, signature files, or the public Scanner API.
 - Adding any new, external, third-party dependencies to the project at all (e.g., through Composer).
@@ -83,10 +83,10 @@ Some projects have banned AI-assisted contributions entirely, because floods of 
 
 #### Accountability.
 - You are the contributor, whether or not you used AI. You're responsible for your submission being correct, tested where that's possible, and properly licensed.
-- You MUST have reviewed and understood what you submit, and be able to explain it. Answer review questions yourself, in your own words.
+- You must have reviewed and understood what you submit, and be able to explain it. Answer review questions yourself, in your own words.
 - Fully automated submissions (a tool opening issues, reports or pull requests without a human reviewing them first) won't be accepted.
 - Low-effort submissions may be closed without detailed review, and repeated ones may result in a block.
-- Security reports should follow [`SECURITY.md`](https://github.com/phpMussel/.github/blob/master/SECURITY.md) and MUST be reproducible. Don't paste non-public security details, or real malware or user data, into AI tools or public issues.
+- Security reports should follow [`SECURITY.md`](https://github.com/phpMussel/.github/blob/master/SECURITY.md) and must be reproducible. Don't paste non-public security details, or real malware or user data, into AI tools or public issues.
 - Signature contributions should say what the signature matches, supply a sample or a reproducible description, and show what false-positive testing was done.
 
 #### Disclosure.
